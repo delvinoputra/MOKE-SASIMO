@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moke Sasimo | Premium Traditional Spirit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Menggunakan warna aksen emas/cokelat hangat agar senada dengan tema kopi */
+        .accent-color {
+            color: #D4AF37;
+        }
+        .bg-accent {
+            background-color: #D4AF37;
+        }
+        .border-accent {
+            border-color: #D4AF37;
+        }
+
+        /* KUSTOMISASI BACKGROUND SEPERTI GAMBAR */
+        .coffee-hero {
+            /* Ganti URL di bawah ini dengan link gambar background meja kayu & biji kopi Anda sendiri jika ada */
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('ChatGPT Image May 20, 2026, 08_35_50 AM.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Efek kertas robek (Ripped Paper Effect) di bagian bawah hero */
+        .ripped-edge {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #ffffff; /* Warna putih solid seperti di gambar */
+            /* Menggunakan clip-path untuk membuat efek gerigi/robekan kertas kasar secara dinamis */
+            clip-path: polygon(0% 70%, 4% 45%, 9% 75%, 13% 50%, 18% 80%, 22% 55%, 26% 70%, 31% 40%, 36% 75%, 41% 50%, 45% 65%, 50% 45%, 54% 80%, 59% 55%, 63% 70%, 68% 40%, 72% 75%, 77% 50%, 82% 65%, 86% 45%, 91% 80%, 95% 55%, 100% 70%, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body x-data="{ 
+    ageVerified: false, 
+    cartOpen: false, 
+    cart: [],
+    addToCart(product) {
+        let found = this.cart.find(item => item.name === product.name);
+        if (found) {
+            found.quantity++;
+        } else {
+            this.cart.push({ ...product, quantity: 1 });
+        }
+    },
+    removeFromCart(index) {
+        this.cart.splice(index, 1);
+    },
+    get cartCount() {
+        return this.cart.reduce((sum, item) => sum + item.quantity, 0);
+    },
+    get cartTotal() {
+        return this.cart.reduce((sum, item) => {
+            let priceNum = parseInt(item.price.replace(/[^0-9]/g, ''));
+            return sum + (priceNum * item.quantity);
+        }, 0);
+    }
+}" :class="{ 'overflow-hidden': !ageVerified || cartOpen }">
+
+    <div x-show="!ageVerified" 
+         class="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-95 px-4"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:leave="transition ease-in duration-300"
+         x-transition:leave-end="opacity-0">
+        
+        <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 p-8 text-center rounded-2xl shadow-2xl">
+            <h2 class="text-3xl font-serif mb-4 accent-color">Moke Sasimo</h2>
+            <p class="text-zinc-400 mb-8 leading-relaxed">
+                Anda harus berusia minimal **21 tahun** atau lebih untuk memasuki situs ini. Silakan verifikasi usia Anda.
+            </p>
+            <div class="flex flex-col gap-3">
+                <button @click="ageVerified = true" 
+                        class="bg-accent text-black font-bold py-3 rounded-lg hover:bg-yellow-600 transition duration-300">
+                    SAYA BERUSIA 21+
+                </button>
+                <button onclick="window.location.href='https://www.google.com'" 
+                        class="text-zinc-500 hover:text-white transition py-2 text-sm">
+                    SAYA DI BAWAH 21 TAHUN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="p-6 flex justify-between items-center border-b border-white/10 sticky top-0 bg-black/40 backdrop-blur-md z-50">
+        <div class="text-2xl font-serif text-white tracking-widest flex items-center gap-2">
+            <span class="bg-white text-black px-2 py-0.5 font-bold transform -skew-x-12 text-lg">MOKE</span> SASIMO
+        </div>
+        <div class="flex items-center space-x-8 text-xs uppercase tracking-widest font-semibold text-white/90">
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-amber-400 transition">Home</a>
+                <a href="#collection" class="hover:text-amber-400 transition">Collection</a>
+                <a href="#footer" class="hover:text-amber-400 transition">Contact</a>
+            </div>
+            
+            <button @click="cartOpen = true" class="relative p-2 text-white hover:text-amber-400 transition focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span x-show="cartCount > 0" x-text="cartCount" class="absolute -top-1 -right-1 bg-amber-500 text-black font-bold text-[10px] h-5 w-5 rounded-full flex items-center justify-center border-2 border-zinc-900 animate-pulse"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header id="home" class="relative h-[90vh] flex items-center overflow-hidden coffee-hero">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 w-full max-w-7xl mx-auto px-6 relative z-20 pb-16">
+            
+            <div class="md:col-span-7 flex flex-col justify-center text-left">
+                <span class="text-xs font-bold uppercase tracking-widest text-white/80 mb-3 block">
+                    SEKARANG ANDA BISA MERASAKAN ENERGI
+                </span>
+                <h1 class="text-4xl md:text-5xl font-bold font-sans text-white leading-tight mb-8">
+                    Karena air putih aja <br>gak cukup buat malam ini
+                </h1>
+                <div>
+                    <a href="#collection" class="bg-white/90 text-zinc-900 px-8 py-3 font-semibold text-sm rounded-sm hover:bg-white hover:shadow-lg transition inline-block uppercase tracking-wider">
+                        Beli Sekarang
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 hidden md:flex items-center justify-center relative">
+                </div>
+        </div>
+
+        <div class="ripped-edge"></div>
+    </header>
+
+    <section id="collection" class="bg-white text-zinc-900 py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-zinc-900 mb-2">Exclusive Selection</h2>
+                <p class="text-zinc-500">Pilih varian terbaik kami untuk momen berharga Anda</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <template x-for="product in [
+                    { name: 'Moke Sasimo Original', price: 'Rp 70.000', img: 'Gemini_Generated_Image_wgktlkwgktlkwgkt.png' },
+                    { name: 'Moke Sasimo Gold Reserve', price: 'Rp 90.000', img: 'Gemini_Generated_Image_3rnvx93rnvx93rnv.png' },
+                    { name: 'Moke Sasimo Merah', price: 'Rp 100.000', img: 'Gemini_Generated_Image_n0j3jsn0j3jsn0j3.png' },
+                    { name: 'Moke Sasimo Bakar Manyala', price: 'Rp 130.000', img: 'Gemini_Generated_Image_a6dupza6dupza6du.png' },
+                    { name: 'Moke Sasimo Premium', price: 'Rp 200.000', img: 'Gemini_Generated_Image_k3dlgik3dlgik3dl.png' },
+                    { name: 'Moke Sasimo Special Edition 3 Rasa', price: 'Rp 400.000', img: 'Gemini_Generated_Image_r5ofzor5ofzor5of.png' }
+                ]">
+                    <div class="group bg-zinc-50 border border-zinc-200 p-4 rounded-xl hover:border-amber-500 hover:shadow-xl transition duration-500">
+                        <div class="relative overflow-hidden rounded-lg mb-4 h-80 bg-zinc-200">
+                            <img :src="product.img" :alt="product.name" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            
+                            <button @click="addToCart(product)" class="absolute bottom-3 right-3 bg-white/90 text-zinc-950 p-2.5 rounded-full shadow-md hover:bg-amber-500 hover:text-black transition duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-serif mb-1 text-zinc-900" x-text="product.name"></h3>
+                        <p class="text-amber-700 mb-4 font-semibold" x-text="product.price"></p>
+                        
+                        <button @click="addToCart(product); cartOpen = true"
+                           class="w-full block text-center bg-zinc-900 text-white py-2 rounded-lg hover:bg-amber-500 hover:text-black transition duration-300 font-bold text-sm">
+                            Tambah ke Keranjang
+                        </button>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </section>
+
+    <div x-show="cartOpen" class="fixed inset-0 z-[100] overflow-hidden" style="display: none;">
+        <div class="absolute inset-0 overflow-hidden">
+            <div @click="cartOpen = false" class="absolute inset-0 bg-black bg-opacity-60 transition-opacity"></div>
+
+            <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                <div class="pointer-events-auto w-screen max-w-md bg-zinc-900 text-white shadow-xl">
+                    <div class="flex h-full flex-col overflow-y-scroll py-6 shadow-xl">
+                        <div class="px-4 sm:px-6 flex items-center justify-between border-b border-zinc-800 pb-4">
+                            <h2 class="text-lg font-serif text-amber-400 tracking-wider">Keranjang Belanja</h2>
+                            <button @click="cartOpen = false" class="text-zinc-400 hover:text-white">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+
+                        <div class="relative mt-6 flex-1 px-4 sm:px-6">
+                            <template x-if="cart.length === 0">
+                                <div class="text-center py-12 text-zinc-500">Keranjang masih kosong.</div>
+                            </template>
+                            <div class="space-y-4">
+                                <template x-for="(item, index) in cart" :key="index">
+                                    <div class="flex items-center justify-between bg-zinc-800/50 p-3 rounded-lg border border-zinc-800">
+                                        <div class="flex items-center space-x-4">
+                                            <div class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-md bg-zinc-700">
+                                                <img :src="item.img" class="h-full w-full object-cover">
+                                            </div>
+                                            <div>
+                                                <h4 class="text-sm font-semibold text-white" x-text="item.name"></h4>
+                                                <p class="text-xs text-amber-500" x-text="item.price + ' x ' + item.quantity"></p>
+                                            </div>
+                                        </div>
+                                        <button @click="removeFromCart(index)" class="text-zinc-500 hover:text-red-400 p-1">
+                                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                        </button>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-zinc-800 px-4 py-4 sm:px-6 space-y-4">
+                            <div class="flex justify-between text-base font-medium text-white">
+                                <p>Total Estimasi</p>
+                                <p class="text-amber-400 font-bold" x-text="'Rp ' + cartTotal.toLocaleString('id-ID')"></p>
+                            </div>
+                            <button :disabled="cart.length === 0"
+                                    @click="
+                                        let text = 'Halo Moke Sasimo, saya ingin memesan:\n';
+                                        cart.forEach(item => { text += `- ${item.name} (${item.quantity}x)\n` });
+                                        text += `\n*Total:* Rp ${cartTotal.toLocaleString('id-ID')}`;
+                                        window.open('https://wa.me/6281238030326?text=' + encodeURIComponent(text), '_blank');
+                                    "
+                                    class="w-full bg-amber-500 text-black py-3 rounded-lg font-bold text-sm tracking-wider hover:bg-amber-600 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                                Lanjut Pemesanan (WhatsApp)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" class="bg-zinc-950 border-t border-zinc-900 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h4 class="font-serif accent-color text-2xl mb-4">MOKE SASIMO</h4>
+                <p class="text-zinc-500 leading-relaxed text-sm">
+                    Lahir dari tanah Flores yang kaya, Moke Sasimo bukan sekadar minuman; ia adalah simbol penghormatan terhadap alam dan leluhur. Kami bermula dari sebuah misi sederhana: membawa kehangatan tradisi lokal ke level yang lebih elegan tanpa menghilangkan nyawanya..
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="text-zinc-400 hover:text-accent transition text-sm">Instagram</a>
+                    <a href="#" class="text-zinc-400 hover:text-accent transition text-sm">Facebook</a>
+                    <a href="#" class="text-zinc-400 hover:text-accent transition text-sm">TikTok</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Contact</h4>
+                <p class="text-zinc-500 text-sm">Jl.Simpang taman agung, No 14</p>
+                <p class="text-zinc-500 text-sm">Malang, Jawa Timur</p>
+                <p class="text-zinc-500 text-sm">Whatsaap 0812 3803 0326</p>
+                <p class="accent-color mt-4 font-bold text-sm">Nikmati Bertanggung Jawab. 21+</p>
+            </div>
+        </div>
+        <div class="text-center mt-16 pt-8 border-t border-zinc-900 text-zinc-600 text-xs">
+            &copy; 2026 Moke Sasimo. All Rights Reserved.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281238030326?text=Halo%20Moke%20Sasimo%2C%20saya%20tertarik%20dengan%20produk%20Anda" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 z-[90] bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:bg-[#20ba56] hover:scale-110 transition-all duration-300 flex items-center justify-center group"
+       title="Hubungi Kami di WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.296 1.478 4.973 1.48 5.432 0 9.843-4.382 9.847-9.764.002-2.607-1.012-5.059-2.859-6.908C16.711 2.112 14.283 1.1 11.751 1.1c-5.435 0-9.85 4.384-9.854 9.768-.001 1.774.485 3.358 1.444 4.87L2.4 21.5l5.837-1.526zM17.51 14.74c-.282-.143-1.674-.823-1.934-.917-.26-.094-.45-.14-.64.143-.188.281-.724.916-.887 1.1-.162.185-.325.207-.606.066-.282-.141-1.194-.44-2.275-1.402-.84-.746-1.405-1.667-1.57-1.948-.165-.282-.018-.434.123-.574.127-.127.282-.329.424-.495.143-.165.19-.281.284-.467.094-.188.047-.353-.023-.495-.07-.143-.64-1.542-.876-2.11-.23-.554-.464-.478-.64-.488-.164-.008-.353-.01-.542-.01s-.496.07-.756.353c-.26.283-1 1.01-1 2.464 0 1.453 1.053 2.856 1.2 3.044.147.189 2.074 3.167 5.024 4.442.702.304 1.25.485 1.677.62.706.224 1.348.193 1.856.117.564-.084 1.674-.682 1.908-1.34.234-.657.234-1.22.164-1.34-.07-.12-.256-.188-.538-.33z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
